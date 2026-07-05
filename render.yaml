@@ -1,0 +1,63 @@
+# =========================================================
+# render.yaml — Render Blueprint
+# Deploy: connect this repo on Render -> "New +" -> "Blueprint"
+#
+# NOTE on field names: the request that produced an earlier draft of this
+# file used `type: static` / `publishPath`. I checked Render's current
+# docs (render.com/docs/blueprint-spec) before writing this version —
+# the correct current fields are `runtime: static` (under `type: web`)
+# and `staticPublishPath`. Using the outdated names would fail
+# `render blueprints validate`, so this file uses the current ones.
+# =========================================================
+
+services:
+  # ---------------- Service 1: backend (Node/Express API) ----------------
+  - type: web
+    name: kiosk-backend
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: NODE_ENV
+        value: production
+      # Secrets/external connection strings: never hardcoded here.
+      # Render will prompt you to fill these in the Dashboard on first sync.
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: WA_NUMBER
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      # Phase 2 kill switches - stay false until you're ready.
+      - key: FEATURE_ACCOUNTS
+        value: false
+      - key: FEATURE_WALLET
+        value: false
+      # Left "*" for the first deploy; tighten to the real frontend URL
+      # (e.g. https://kiosk-frontend.onrender.com) once it's known.
+      - key: ALLOWED_ORIGINS
+        value: "*"
+
+  # ---------------- Service 2: frontend (static site) ----------------
+  - type: web
+    name: kiosk-frontend
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: ./frontend
+    # Links the two services together: the browser calls same-origin
+    # /api/... paths, and Render proxies them server-side to kiosk-backend.
+    # This avoids CORS entirely for normal browser traffic.
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://kiosk-backend.onrender.com/api/*
+        # ^ Update this hostname if you rename kiosk-backend or attach a
+        # custom domain to it - Render's default hostname is always
+        # https://<service-name>.onrender.com.
