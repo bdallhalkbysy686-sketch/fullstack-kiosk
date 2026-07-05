@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>مطعم اليمن السعيد | القائمة الذكية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+</head>
+<body>
+<div class="hero">
+  <h1>مرحبا في <span>مطعم اليمن السعيد</span></h1>
+  <p>ألذ الأطباق اليمنية بين يديك</p>
+</div>
+<div class="cats" id="catsBar"></div>
+<div class="grid" id="productGrid"></div>
+<button class="cart-fab" id="cartFab">🛒 السلة <span class="badge" id="cartCount">0</span></button>
+<div class="toast-wrap" id="toastWrap"></div>
+
+<div class="overlay" id="cartOverlay">
+  <div class="modal glass">
+    <h2>سلة الطلبات <span id="closeCart" style="cursor:pointer;">×</span></h2>
+    <div id="cartLines"></div>
+    <div class="cart-total"><span>الإجمالي</span><span id="cartTotal">0 ريال</span></div>
+    <div class="type-btns" id="orderTypeBtns">
+      <button class="type-btn active" data-type="محلي">داخل المطعم</button>
+      <button class="type-btn" data-type="سفري">سفري</button>
+      <button class="type-btn" data-type="توصيل">توصيل</button>
+    </div>
+    <div id="dynamicOrderFields"></div>
+    <div class="field"><label>ملاحظات</label><textarea id="custNotes"></textarea></div>
+    <button class="btn-primary" id="submitOrderBtn">إرسال الطلب</button>
+    <p id="rateLimitHint" style="text-align:center;font-size:12px;color:var(--muted);margin:8px 0 0;">
+      ملاحظة: السيرفر يطبّق حدًا حقيقيًا لكل عنوان IP (10 طلبات/دقيقة عبر Redis)
+    </p>
+  </div>
+</div>
+
+<script src="./script.js"></script>
+</body>
+</html>

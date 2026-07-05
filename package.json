@@ -1,0 +1,29 @@
+{
+  "name": "yemen-saeed-kiosk-backend",
+  "version": "1.0.0",
+  "description": "Backend for Restaurant Ordering Kiosk - Phase 1 (live) + Phase 2 (scaffolded, disabled)",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:migrate": "node config/migrate.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "helmet": "^7.1.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "pg": "^8.11.5",
+    "ioredis": "^5.4.1",
+    "rate-limit-redis": "^4.2.0",
+    "express-rate-limit": "^7.2.0",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "isomorphic-dompurify": "^2.13.0",
+    "morgan": "^1.10.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
